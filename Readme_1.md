@@ -1,0 +1,158 @@
+# Nest.js
+
+## 1. TypeScript
+
+## 2. Dependency Injection
+
+users.controller.ts
+
+```
+const prisma = new PrismaClient()
+const userService = new UserService(prisma)
+
+constructor (
+    private userService: UserService,
+){}
+
+```
+auth.controller.ts
+admin.controller.ts
+
+## 3. Decorator 
+
+```
+@Controller()
+@Get()
+@Injectable()
+```
+## Express.js
+
+```
+route.get('/users', getUsers)
+route.post('/users', createUsers)
+route.delete('/users', deleteUsers)
+
+app.use('/users', userRoutes)
+```
+
+## 4. Type
+
+```
+app.controller.ts
+app.module.ts
+app.service.ts
+```
+
+## 5. Module
+
+### 5.1 Service (Business logic)
+```
+nest g service user
+```
+### 5.2 Controller (Handles requests)
+```
+nest g controller user
+```
+
+### 5.3 Module (Wires together)
+```
+nest g module user
+```
+
+### 5.4 app.module.ts
+
+```
+import { Module } from '@nestjs/common';
+import { AppController } from '@./app.controller';
+import { AppService } from '@./app.service';
+import { UserModule } from '@./user/user.module';
+
+@Module({
+    imports: [UserModule],
+    controller: [AppController],
+    providers: [AppService],
+})
+
+export class AppModule {}
+```
+
+### 5.5 user.module.ts
+
+```
+import { Module } from '@nestjs/common';
+import { UserController } from '@./user.controller';
+import { UserService } from '@./user.service';
+
+@Module({
+    controller: [UserController],
+    providers: [UserService],
+})
+
+export class UserModule {}
+
+```
+### 5.6 user.controller.ts
+
+```
+import { Controller } from '@nestjs/common';
+
+@Controller('user')
+Note: user is route ./user
+
+export class UserController {}
+```
+
+### Request -> Controller -> Service -> DataBase
+### Response <- Controller <-(Result)<- Service <- DataBase
+```
+Controller handle Http
+
+Service handle Logic
+```
+
+## 6. Controller
+./user/user.controller.ts
+```
+@Get()
+@Post()
+@Patch()
+@Put()
+@Delete()
+@Options()
+```
+
+### 6.1 @Get()
+Route handler(method) Decorator. Routes Http get requests to the specified path.
+
+## 7. Parameter Decorators
+```
+GET /products/42?sort=price&order=asc
+GET URL?Query
+```
+
+URL
+```
+/products/42
+```
+
+Query String
+```
+sort = price
+order = asc
+```
+
+Request body
+```
+{
+    "name": "Readme pro",
+    "price": 23123,
+    "category": "Mobile"
+}
+```
+
+## Start project
+Open terminal and run this command
+```
+npm i -g @nestjs/cli
+nest new my-project
+```
