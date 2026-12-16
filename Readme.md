@@ -15,7 +15,7 @@ constructor (
 ){}
 
 ```
-auth.controller.ts
+auth.controller.ts <br>
 admin.controller.ts
 
 ## 3. Decorator 
@@ -121,10 +121,10 @@ Service handle Logic
 @Options()
 ```
 
-### 6.1 @Get()
+@Get()<br>
 Route handler(method) Decorator. Routes Http get requests to the specified path.
 
-## 7. Parameter Decorators
+### 6.1 Parameter Decorators
 ```
 GET /products/42?sort=price&order=asc
 GET URL?Query
