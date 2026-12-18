@@ -46,15 +46,18 @@ app.service.ts
 ## 5. Module
 
 ### 5.1 Service (Business logic)
+src/user/user.service.ts
 ```
 nest g service user
 ```
 ### 5.2 Controller (Handles requests)
+src/user/user.controller.ts
 ```
 nest g controller user
 ```
 
 ### 5.3 Module (Wires together)
+src/user/user.module.ts
 ```
 nest g module user
 ```
@@ -113,11 +116,11 @@ Service handle Logic
 ## 6. Controller
 ./user/user.controller.ts
 ```
-@Get()
-@Post()
+@Get() - Fetch data.
+@Post() - Create a new data
+@Put() - Update data
 @Patch()
-@Put()
-@Delete()
+@Delete() - Delete data
 @Options()
 ```
 
@@ -150,9 +153,34 @@ Request body
 }
 ```
 
+### 6.2 DTO(Data Transfer Object)
+
+```
+export class CreateLogIn{
+    email: string;
+    password: string;
+}
+```
+
 ## Start project
 Open terminal and run this command
 ```
 npm i -g @nestjs/cli
+```
+To update run:
+```
+npm install -g npm@12.2.3
+```
+Create project:
+```
 nest new my-project
+```
+Run project
+```
+npm run start
+```
+
+watch
+```
+npm run start:dev
 ```
